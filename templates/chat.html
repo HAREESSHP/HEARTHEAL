@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - HeartHeal</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .chat-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 1rem;
+            height: calc(100vh - 200px);
+        }
+        .conversations-list {
+            background: white;
+            border-radius: 1rem;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+        .conversation-item {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .conversation-item:hover {
+            background: var(--light-pink);
+        }
+        .conversation-item.active {
+            background: var(--primary-pink);
+            color: white;
+        }
+        .chat-window {
+            background: white;
+            border-radius: 1rem;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .chat-header {
+            padding: 1rem;
+            border-bottom: 2px solid var(--gray-200);
+        }
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+        .message {
+            margin-bottom: 1rem;
+            display: flex;
+            flex-direction: column;
+        }
+        .message.sent {
+            align-items: flex-end;
+        }
+        .message.received {
+            align-items: flex-start;
+        }
+        .message-bubble {
+            max-width: 70%;
+            padding: 0.75rem 1rem;
+            border-radius: 1rem;
+            word-wrap: break-word;
+        }
+        .message.sent .message-bubble {
+            background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink));
+            color: white;
+        }
+        .message.received .message-bubble {
+            background: var(--gray-200);
+            color: var(--gray-800);
+        }
+        .message-time {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+            margin-top: 0.25rem;
+        }
+        .chat-input {
+            padding: 1rem;
+            border-top: 2px solid var(--gray-200);
+            display: flex;
+            gap: 0.5rem;
+        }
+        @media (max-width: 768px) {
+            .chat-container {
+                grid-template-columns: 1fr;
+            }
+            .conversations-list {
+                display: none;
+            }
+            .conversations-list.mobile-show {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <span>❤️‍🩹</span> HeartHeal
+            </a>
+            <ul class="navbar-menu"></ul>
+        </div>
+    </nav>
+
+    <div class="container" style="padding: 2rem 0;">
+        <h1 class="mb-4">Messages 💬</h1>
+        
+        <div class="chat-container">
+            <div class="conversations-list">
+                <h3 style="margin-bottom: 1rem;">Conversations</h3>
+                <div id="conversationsList">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+            
+            <div class="chat-window">
+                <div class="chat-header">
+                    <h3 id="chatHeaderName">Select a conversation</h3>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="text-center" style="color: var(--gray-600); padding: 2rem;">
+                        Select a conversation to start messaging
+                    </div>
+                </div>
+                
+                <div class="chat-input" id="chatInputArea" style="display: none;">
+                    <input type="text" class="form-input" id="messageInput" placeholder="Type a message..." style="flex: 1;">
+                    <button class="btn btn-primary" id="sendMessageBtn">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/chat.js"></script>
+</body>
+</html>

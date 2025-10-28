@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - HeartHeal</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <span>❤️‍🩹</span> HeartHeal
+            </a>
+            <ul class="navbar-menu">
+                <li><a href="/register">Sign Up</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 500px; margin-top: 3rem;">
+        <div class="card">
+            <div class="card-header text-center">
+                <h2>Welcome Back</h2>
+                <p style="color: var(--gray-600); margin-top: 0.5rem;">Login to continue your healing journey</p>
+            </div>
+
+            <div class="card-body">
+                <div class="mb-3 text-center">
+                    <button class="btn btn-primary" id="userLoginBtn" style="margin-right: 0.5rem;">User Login</button>
+                    <button class="btn btn-outline" id="doctorLoginBtn">Doctor Login</button>
+                </div>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" id="email" required placeholder="your@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-input" id="password" required placeholder="••••••••">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                </form>
+
+                <p class="text-center mt-3">
+                    Don't have an account? <a href="/register" style="color: var(--primary-pink); font-weight: 600;">Sign Up</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        let loginType = 'user';
+
+        document.getElementById('userLoginBtn').addEventListener('click', () => {
+            loginType = 'user';
+            document.getElementById('userLoginBtn').className = 'btn btn-primary';
+            document.getElementById('doctorLoginBtn').className = 'btn btn-outline';
+        });
+
+        document.getElementById('doctorLoginBtn').addEventListener('click', () => {
+            loginType = 'doctor';
+            document.getElementById('doctorLoginBtn').className = 'btn btn-primary';
+            document.getElementById('userLoginBtn').className = 'btn btn-outline';
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const endpoint = loginType === 'user' ? '/auth/login/user' : '/auth/login/doctor';
+                const data = await HeartHeal.apiRequest(endpoint, {
+                    method: 'POST',
+                    body: JSON.stringify({ email, password })
+                });
+
+                HeartHeal.setToken(data.access_token);
+                HeartHeal.setUserData(data[loginType]);
+
+                HeartHeal.showSuccess('Login successful!');
+
+                // Redirect based on role
+                setTimeout(() => {
+                    if (loginType === 'doctor') {
+                        window.location.href = '/doctor-dashboard';
+                    } else if (data.user && data.user.role === 'admin') {
+                        window.location.href = '/admin-dashboard';
+                    } else {
+                        window.location.href = '/dashboard';
+                    }
+                }, 1000);
+            } catch (error) {
+                HeartHeal.showError(error.message || 'Login failed');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - HeartHeal</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <span>❤️‍🩹</span> HeartHeal
+            </a>
+            <ul class="navbar-menu">
+                <li><a href="/dashboard">🏠 Dashboard</a></li>
+                <li><a href="/community">💬 Community</a></li>
+                <li><a href="/journal">📝 Journal</a></li>
+                <li><a href="/books">📚 Books</a></li>
+                <li><a href="/music">🎵 Music</a></li>
+                <li><a href="/chat">📨 Messages</a></li>
+                <li><a href="/achievements">🏆 Badges</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container dashboard">
+        <div class="dashboard-header">
+            <h1>Welcome Back, <span id="userName"></span>! 💖</h1>
+            <p style="color: var(--gray-600);">Continue your healing journey</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3 id="healingProgress">0%</h3>
+                <p>Healing Progress</p>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, var(--primary-navy), #3b82f6);">
+                <h3 id="moodCount">0</h3>
+                <p>Mood Entries</p>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #10b981, #34d399);">
+                <h3 id="appointmentCount">0</h3>
+                <p>Appointments</p>
+            </div>
+        </div>
+
+        <!-- Feature Sections Grid -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 40px;">
+            
+            <!-- Community -->
+            <div class="feature-card" style="background: linear-gradient(135deg, #e0f2fe, #ffffff); border-left: 4px solid #0ea5e9;" onclick="window.location.href='/community'">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);">💬</div>
+                <h3 class="feature-title">Community</h3>
+                <p class="feature-desc">Connect with others and share your journey</p>
+                <div class="feature-stats">
+                    <span>🔥 Active discussions</span>
+                </div>
+            </div>
+
+            <!-- Journal -->
+            <div class="feature-card" style="background: linear-gradient(135deg, #fef3c7, #ffffff); border-left: 4px solid #f59e0b;" onclick="window.location.href='/journal'">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">📝</div>
+                <h3 class="feature-title">Daily Journal</h3>
+                <p class="feature-desc">Track your emotions with sentiment analysis</p>
+                <div class="feature-stats">
+                    <span>📊 Analytics included</span>
+                </div>
+            </div>
+
+            <!-- Books -->
+            <div class="feature-card" style="background: linear-gradient(135deg, #fce7f3, #ffffff); border-left: 4px solid #ec4899;" onclick="window.location.href='/books'">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #ec4899, #db2777);">📚</div>
+                <h3 class="feature-title">Book Library</h3>
+                <p class="feature-desc">Read summaries based on your emotions</p>
+                <div class="feature-stats">
+                    <span>📖 15+ Books available</span>
+                </div>
+            </div>
+
+            <!-- Music -->
+            <div class="feature-card" style="background: linear-gradient(135deg, #ddd6fe, #ffffff); border-left: 4px solid #8b5cf6;" onclick="window.location.href='/music'">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">🎵</div>
+                <h3 class="feature-title">Music Therapy</h3>
+                <p class="feature-desc">Telugu songs & YouTube search</p>
+                <div class="feature-stats">
+                    <span>🎧 20+ Telugu hits</span>
+                </div>
+            </div>
+
+            <!-- Messages -->
+            <div class="feature-card" style="background: linear-gradient(135deg, #d1fae5, #ffffff); border-left: 4px solid #10b981;" onclick="window.location.href='/chat'">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #10b981, #059669);">📨</div>
+                <h3 class="feature-title">Messages</h3>
+                <p class="feature-desc">Chat with doctors and support team</p>
+                <div class="feature-stats">
+                    <span>💬 Real-time chat</span>
+                </div>
+            </div>
+
+            <!-- Appointments -->
+            <div class="feature-card" style="background: linear-gradient(135deg, #fee2e2, #ffffff); border-left: 4px solid #ef4444;" onclick="openModal('bookAppointmentModal')">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #ef4444, #dc2626);">🩺</div>
+                <h3 class="feature-title">Appointments</h3>
+                <p class="feature-desc">Book sessions with therapists</p>
+                <div class="feature-stats">
+                    <span>📅 Video & in-person</span>
+                </div>
+            </div>
+
+            <!-- Resources -->
+            <div class="feature-card" style="background: linear-gradient(135deg, #e0e7ff, #ffffff); border-left: 4px solid #6366f1;" onclick="window.location.href='/resources'">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #6366f1, #4f46e5);">🎯</div>
+                <h3 class="feature-title">Resources</h3>
+                <p class="feature-desc">Healing guides and helpful content</p>
+                <div class="feature-stats">
+                    <span>📚 Self-help tools</span>
+                </div>
+            </div>
+
+            <!-- Achievements -->
+            <div class="feature-card" style="background: linear-gradient(135deg, #fef9c3, #ffffff); border-left: 4px solid #eab308;" onclick="window.location.href='/achievements'">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #eab308, #ca8a04);">🏆</div>
+                <h3 class="feature-title">Achievements</h3>
+                <p class="feature-desc">Track your progress with badges</p>
+                <div class="feature-stats">
+                    <span>⭐ 15 badges to earn</span>
+                </div>
+            </div>
+
+        </div>
+
+        <style>
+            .feature-card {
+                padding: 25px;
+                border-radius: 15px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            }
+
+            .feature-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            }
+
+            .feature-icon {
+                width: 60px;
+                height: 60px;
+                border-radius: 15px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 28px;
+                margin-bottom: 15px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            }
+
+            .feature-title {
+                font-size: 1.3rem;
+                font-weight: 600;
+                color: #333;
+                margin-bottom: 8px;
+            }
+
+            .feature-desc {
+                color: #666;
+                font-size: 0.9rem;
+                margin-bottom: 12px;
+                line-height: 1.5;
+            }
+
+            .feature-stats {
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+
+            .feature-stats span {
+                padding: 4px 10px;
+                background: rgba(255,255,255,0.8);
+                border-radius: 12px;
+                font-size: 0.8rem;
+                color: #555;
+            }
+        </style>
+
+        <!-- Mood & Progress Section -->
+        <div class="grid grid-2 mt-4">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Update Your Mood</h3>
+                </div>
+                <div class="card-body">
+                    <form id="moodForm">
+                        <div class="form-group">
+                            <label class="form-label">How are you feeling today?</label>
+                            <select class="form-select" id="mood" required>
+                                <option value="">Select mood...</option>
+                                <option value="happy">😊 Happy</option>
+                                <option value="hopeful">🌟 Hopeful</option>
+                                <option value="neutral">😐 Neutral</option>
+                                <option value="sad">😢 Sad</option>
+                                <option value="anxious">😰 Anxious</option>
+                                <option value="angry">😠 Angry</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Activity (optional)</label>
+                            <input type="text" class="form-input" id="activity" placeholder="e.g., Meditation, Journaling">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Mood</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Healing Progress</h3>
+                </div>
+                <div class="card-body">
+                    <p style="margin-bottom: 1rem;">Update your healing progress (0-100%)</p>
+                    <input type="range" min="0" max="100" value="0" id="progressSlider" style="width: 100%; margin-bottom: 1rem;">
+                    <p class="text-center" style="font-size: 2rem; font-weight: 600; color: var(--primary-pink);">
+                        <span id="progressValue">0</span>%
+                    </p>
+                    <button class="btn btn-primary" id="updateProgressBtn" style="width: 100%;">Update Progress</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Suggested Activities -->
+        <div class="mt-4">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Suggested Activities</h3>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-3" id="activitiesList">
+                        <div class="card" style="background: var(--light-pink);">
+                            <p style="font-weight: 600;">🧘‍♀️ Meditation</p>
+                            <p style="font-size: 0.875rem;">Take a 10-minute break</p>
+                        </div>
+                        <div class="card" style="background: var(--light-pink);">
+                            <p style="font-weight: 600;">📝 Journaling</p>
+                            <p style="font-size: 0.875rem;">Write your thoughts</p>
+                        </div>
+                        <div class="card" style="background: var(--light-pink);">
+                            <p style="font-weight: 600;">🚶‍♀️ Walk</p>
+                            <p style="font-size: 0.875rem;">Get some fresh air</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wellness Tips Section -->
+        <div class="mt-4">
+            <div class="card" style="background: linear-gradient(135deg, #fef3c7, #fef9c3); border: none;">
+                <div class="card-header" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: white;">
+                    <h3 class="card-title">💡 Daily Wellness Tips</h3>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-2" style="gap: 20px;">
+                        <div style="background: white; padding: 20px; border-radius: 12px; border-left: 4px solid #f59e0b;">
+                            <h4 style="color: #f59e0b; margin-bottom: 10px;">🌅 Morning Routine</h4>
+                            <p style="color: #666; line-height: 1.6;">Start your day with 5 minutes of deep breathing. Set positive intentions and drink a glass of water to hydrate your body.</p>
+                        </div>
+                        <div style="background: white; padding: 20px; border-radius: 12px; border-left: 4px solid #10b981;">
+                            <h4 style="color: #10b981; margin-bottom: 10px;">🌙 Evening Wind-Down</h4>
+                            <p style="color: #666; line-height: 1.6;">Reflect on three things you're grateful for. Avoid screens 30 minutes before bed for better sleep quality.</p>
+                        </div>
+                        <div style="background: white; padding: 20px; border-radius: 12px; border-left: 4px solid #ec4899;">
+                            <h4 style="color: #ec4899; margin-bottom: 10px;">💪 Self-Care</h4>
+                            <p style="color: #666; line-height: 1.6;">Remember, taking care of yourself isn't selfish—it's essential. Schedule "me time" just like any other important appointment.</p>
+                        </div>
+                        <div style="background: white; padding: 20px; border-radius: 12px; border-left: 4px solid #8b5cf6;">
+                            <h4 style="color: #8b5cf6; margin-bottom: 10px;">🤝 Connection</h4>
+                            <p style="color: #666; line-height: 1.6;">Reach out to someone today. A simple message or call can brighten both your day and theirs. We heal together.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats & Insights -->
+        <div class="grid grid-3 mt-4" style="gap: 20px;">
+            <div class="card" style="background: linear-gradient(135deg, #dbeafe, #ffffff); text-align: center; padding: 30px;">
+                <div style="font-size: 3rem; margin-bottom: 10px;">🎯</div>
+                <h3 style="font-size: 2rem; color: #0ea5e9; margin-bottom: 5px;">7</h3>
+                <p style="color: #666;">Days Active</p>
+            </div>
+            <div class="card" style="background: linear-gradient(135deg, #fce7f3, #ffffff); text-align: center; padding: 30px;">
+                <div style="font-size: 3rem; margin-bottom: 10px;">✨</div>
+                <h3 style="font-size: 2rem; color: #ec4899; margin-bottom: 5px;">12</h3>
+                <p style="color: #666;">Journal Entries</p>
+            </div>
+            <div class="card" style="background: linear-gradient(135deg, #d1fae5, #ffffff); text-align: center; padding: 30px;">
+                <div style="font-size: 3rem; margin-bottom: 10px;">🌟</div>
+                <h3 style="font-size: 2rem; color: #10b981; margin-bottom: 5px;">5</h3>
+                <p style="color: #666;">Achievements</p>
+            </div>
+        </div>
+
+        <!-- Motivational Quote -->
+        <div class="mt-4">
+            <div class="card" style="background: linear-gradient(135deg, #FFB6C1, #FF69B4); color: white; text-align: center; padding: 40px; border: none;">
+                <div style="font-size: 3rem; margin-bottom: 20px;">💖</div>
+                <h2 style="font-size: 1.8rem; margin-bottom: 15px; font-weight: 600;">You Are Stronger Than You Think</h2>
+                <p style="font-size: 1.1rem; opacity: 0.95; line-height: 1.8; max-width: 700px; margin: 0 auto;">
+                    "Healing is not linear. Some days will be harder than others, and that's okay. Every small step forward is progress. Be patient with yourself, celebrate your victories, and remember—you're not alone on this journey."
+                </p>
+                <div style="margin-top: 25px;">
+                    <span style="background: rgba(255,255,255,0.2); padding: 8px 20px; border-radius: 20px; font-size: 0.9rem;">
+                        💪 Keep Going • 🌈 You've Got This • ❤️ We Believe in You
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Community Highlights -->
+        <div class="mt-4">
+            <div class="card">
+                <div class="card-header" style="background: linear-gradient(135deg, #0ea5e9, #0284c7); color: white;">
+                    <h3 class="card-title">🌟 Community Highlights</h3>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-2" style="gap: 20px;">
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 12px;">
+                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                                <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #ec4899, #db2777); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">A</div>
+                                <div>
+                                    <p style="font-weight: 600; margin: 0;">Anonymous User</p>
+                                    <p style="font-size: 0.8rem; color: #999; margin: 0;">2 hours ago</p>
+                                </div>
+                            </div>
+                            <p style="color: #555; line-height: 1.6;">"Today marks 30 days of journaling. I can finally see the patterns in my emotions. Thank you HeartHeal! 💖"</p>
+                            <div style="margin-top: 10px;">
+                                <span style="background: #e0f2fe; color: #0ea5e9; padding: 4px 12px; border-radius: 12px; font-size: 0.8rem;">❤️ 24 likes</span>
+                            </div>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 12px;">
+                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                                <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #8b5cf6, #7c3aed); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">S</div>
+                                <div>
+                                    <p style="font-weight: 600; margin: 0;">Sarah M.</p>
+                                    <p style="font-size: 0.8rem; color: #999; margin: 0;">5 hours ago</p>
+                                </div>
+                            </div>
+                            <p style="color: #555; line-height: 1.6;">"The music therapy feature is amazing! Telugu songs really help me relax after a stressful day. 🎵"</p>
+                            <div style="margin-top: 10px;">
+                                <span style="background: #fce7f3; color: #ec4899; padding: 4px 12px; border-radius: 12px; font-size: 0.8rem;">❤️ 18 likes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="bookAppointmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Book Appointment</h3>
+                <button class="modal-close" onclick="closeModal('bookAppointmentModal')">&times;</button>
+            </div>
+            <form id="appointmentForm">
+                <div class="form-group">
+                    <label class="form-label">Select Doctor</label>
+                    <select class="form-select" id="doctorSelect" required>
+                        <option value="">Loading doctors...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Appointment Date & Time</label>
+                    <input type="datetime-local" class="form-input" id="appointmentTime" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Notes (optional)</label>
+                    <textarea class="form-input form-textarea" id="appointmentNotes" placeholder="Describe what you'd like to discuss..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Book Appointment</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+    <script src="/static/js/chatbot_widget.js"></script>
+</body>
+</html>

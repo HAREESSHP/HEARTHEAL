@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community - HeartHeal</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <span>❤️‍🩹</span> HeartHeal
+            </a>
+            <ul class="navbar-menu"></ul>
+        </div>
+    </nav>
+
+    <div class="container" style="padding: 2rem 0;">
+        <div class="flex justify-between items-center mb-4">
+            <h1>Community 💬</h1>
+            <button class="btn btn-primary" onclick="openModal('createPostModal')">+ Create Post</button>
+        </div>
+
+        <div class="grid grid-2 mb-4">
+            <div class="card">
+                <label class="form-label">Filter by Category</label>
+                <select class="form-select" id="categoryFilter">
+                    <option value="">All Categories</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="postsContainer">
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <div id="createPostModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create Post</h3>
+                <button class="modal-close" onclick="closeModal('createPostModal')">&times;</button>
+            </div>
+            <form id="createPostForm">
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <select class="form-select" id="postCategory" required>
+                        <option value="General">General</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Your Story</label>
+                    <textarea class="form-input form-textarea" id="postContent" required placeholder="Share your thoughts, feelings, or experiences..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                        <input type="checkbox" id="postAnonymous" checked>
+                        <span>Post anonymously</span>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Share Post</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="postDetailModal" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h3>Post Details</h3>
+                <button class="modal-close" onclick="closeModal('postDetailModal')">&times;</button>
+            </div>
+            <div id="postDetailContent"></div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/community.js"></script>
+    <script src="/static/js/chatbot_widget.js"></script>
+</body>
+</html>

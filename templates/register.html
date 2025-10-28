@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - HeartHeal</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <span>❤️‍🩹</span> HeartHeal
+            </a>
+            <ul class="navbar-menu">
+                <li><a href="/login">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 600px; margin-top: 3rem; margin-bottom: 3rem;">
+        <div class="card">
+            <div class="card-header text-center">
+                <h2>Join HeartHeal</h2>
+                <p style="color: var(--gray-600); margin-top: 0.5rem;">Start your healing journey today</p>
+            </div>
+
+            <div class="card-body">
+                <div class="mb-3 text-center">
+                    <button class="btn btn-primary" id="userRegBtn" style="margin-right: 0.5rem;">Register as User</button>
+                    <button class="btn btn-outline" id="doctorRegBtn">Register as Doctor</button>
+                </div>
+
+                <form id="userRegForm">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-input" id="userName" required placeholder="John Doe">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" id="userEmail" required placeholder="your@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Password (min 6 characters)</label>
+                        <input type="password" class="form-input" id="userPassword" required placeholder="••••••••">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Anonymous Username (optional)</label>
+                        <input type="text" class="form-input" id="anonymousUsername" placeholder="HealingHeart123">
+                        <small style="color: var(--gray-600);">This will be shown in community posts if you choose to be anonymous</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+                </form>
+
+                <form id="doctorRegForm" class="hidden">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-input" id="doctorName" placeholder="Dr. Jane Smith">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" id="doctorEmail" placeholder="doctor@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Password (min 6 characters)</label>
+                        <input type="password" class="form-input" id="doctorPassword" placeholder="••••••••">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Specialization</label>
+                        <input type="text" class="form-input" id="specialization" placeholder="Clinical Psychologist">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">License Number</label>
+                        <input type="text" class="form-input" id="licenseNumber" placeholder="PSY12345">
+                    </div>
+
+                    <div class="alert alert-warning">
+                        <strong>Note:</strong> Your account will be reviewed by our admin team before activation.
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Register as Doctor</button>
+                </form>
+
+                <p class="text-center mt-3">
+                    Already have an account? <a href="/login" style="color: var(--primary-pink); font-weight: 600;">Login</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/register.js"></script>
+</body>
+</html>

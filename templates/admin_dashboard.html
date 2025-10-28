@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - HeartHeal</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <span>❤️‍🩹</span> HeartHeal
+            </a>
+            <ul class="navbar-menu"></ul>
+        </div>
+    </nav>
+
+    <div class="container dashboard">
+        <div class="dashboard-header">
+            <h1>Admin Dashboard 🛡️</h1>
+            <p style="color: var(--gray-600);">Manage platform users and content</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3 id="totalUsers">0</h3>
+                <p>Total Users</p>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, var(--primary-navy), #3b82f6);">
+                <h3 id="verifiedDoctors">0</h3>
+                <p>Verified Doctors</p>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">
+                <h3 id="pendingDoctors">0</h3>
+                <p>Pending Doctors</p>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #10b981, #34d399);">
+                <h3 id="totalPosts">0</h3>
+                <p>Total Posts</p>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Pending Doctor Verifications</h3>
+                </div>
+                <div class="card-body" id="pendingDoctorsList">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-2 mt-4">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">All Users</h3>
+                </div>
+                <div class="card-body" id="usersList">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">All Doctors</h3>
+                </div>
+                <div class="card-body" id="doctorsList">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Reported Posts</h3>
+                </div>
+                <div class="card-body" id="reportedPostsList">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/admin_dashboard.js"></script>
+</body>
+</html>

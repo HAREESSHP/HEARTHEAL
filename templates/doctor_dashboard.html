@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - HeartHeal</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <span>❤️‍🩹</span> HeartHeal
+            </a>
+            <ul class="navbar-menu"></ul>
+        </div>
+    </nav>
+
+    <div class="container dashboard">
+        <div class="dashboard-header">
+            <h1>Doctor Dashboard 🩺</h1>
+            <p style="color: var(--gray-600);">Manage your consultations and appointments</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3 id="totalConsultations">0</h3>
+                <p>Total Consultations</p>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, var(--primary-navy), #3b82f6);">
+                <h3 id="upcomingCount">0</h3>
+                <p>Upcoming Appointments</p>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #10b981, #34d399);">
+                <h3 id="doctorRating">0.0</h3>
+                <p>Rating</p>
+            </div>
+        </div>
+
+        <div class="grid grid-2 mt-4">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Upcoming Appointments</h3>
+                </div>
+                <div class="card-body" id="upcomingAppointments">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">All Appointments</h3>
+                </div>
+                <div class="card-body" id="allAppointments">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Quick Actions</h3>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-3">
+                        <button class="btn btn-primary" onclick="window.location.href='/chat'">
+                            💬 Messages
+                        </button>
+                        <button class="btn btn-secondary" onclick="openModal('availabilityModal')">
+                            📅 Update Availability
+                        </button>
+                        <button class="btn btn-outline" onclick="loadProfile()">
+                            👤 View Profile
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="availabilityModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Update Availability</h3>
+                <button class="modal-close" onclick="closeModal('availabilityModal')">&times;</button>
+            </div>
+            <form id="availabilityForm">
+                <div class="form-group">
+                    <label class="form-label">Availability Slots (JSON format)</label>
+                    <textarea class="form-input form-textarea" id="availabilitySlots" placeholder='["Monday 9AM-5PM", "Tuesday 9AM-5PM"]'></textarea>
+                    <small style="color: var(--gray-600);">Enter your available time slots</small>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Update</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="appointmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Appointment Details</h3>
+                <button class="modal-close" onclick="closeModal('appointmentModal')">&times;</button>
+            </div>
+            <div id="appointmentDetails"></div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/doctor_dashboard.js"></script>
+</body>
+</html>
